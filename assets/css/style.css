@@ -1229,3 +1229,171 @@ section {
 #footer .credits {
   font-size: 13px;
 }
+
+/*--------------------------------------------------------------
+# Theme toggle
+--------------------------------------------------------------*/
+.theme-toggle {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  align-self: flex-start;
+  width: 56px;
+  height: 30px;
+  margin-top: 8px;
+  padding: 0 8px;
+  border: 1px solid #d5d9de;
+  border-radius: 50px;
+  background: #f2f3f5;
+  color: #45505b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0563bb;
+  transition: transform 0.3s;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle-knob {
+  transform: translateX(26px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #0563bb;
+  outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------
+# Dark mode
+# Navy from the canal water in the hero painting, gold from its yellow facades
+--------------------------------------------------------------*/
+[data-theme="dark"] {
+  --bg: #0f1a2a;
+  --surface: #182538;
+  --border: #2c3d56;
+  --text: #d5dde8;
+  --heading: #f4efe2;
+  --muted: #9fadc0;
+  --accent: #f2c14e;
+  --accent-hover: #ffd673;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] #preloader {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="dark"] a { color: var(--accent); }
+[data-theme="dark"] a:hover { color: var(--accent-hover); }
+
+[data-theme="dark"] #preloader:before {
+  border-color: var(--accent);
+  border-top-color: var(--bg);
+  border-bottom-color: var(--bg);
+}
+
+[data-theme="dark"] #hero:before { background: rgba(15, 26, 42, 0.82); }
+
+[data-theme="dark"] #hero h1,
+[data-theme="dark"] .section-title h2,
+[data-theme="dark"] .about .content h3,
+[data-theme="dark"] .resume .resume-title,
+[data-theme="dark"] .facts .count-box span,
+[data-theme="dark"] .testimonials .testimonial-item h3,
+[data-theme="dark"] .contact .info h4 {
+  color: var(--heading);
+}
+
+[data-theme="dark"] #hero p,
+[data-theme="dark"] #hero .social-links a { color: var(--text); }
+
+[data-theme="dark"] #hero p span,
+[data-theme="dark"] #hero .social-links a:hover,
+[data-theme="dark"] .about .content ul i,
+[data-theme="dark"] .resume .resume-item h4,
+[data-theme="dark"] .portfolio #portfolio-flters li:hover,
+[data-theme="dark"] .portfolio #portfolio-flters li.filter-active,
+[data-theme="dark"] .portfolio .portfolio-wrap .portfolio-links a:hover {
+  color: var(--accent);
+}
+
+[data-theme="dark"] .testimonials .testimonial-item h4,
+[data-theme="dark"] .contact .info p { color: var(--muted); }
+
+[data-theme="dark"] .testimonials .testimonial-item .quote-icon-left,
+[data-theme="dark"] .testimonials .testimonial-item .quote-icon-right { color: var(--accent); }
+
+[data-theme="dark"] .section-title h2::before { background: var(--border); }
+[data-theme="dark"] .section-title h2::after { background: var(--accent); }
+
+[data-theme="dark"] .facts .count-box,
+[data-theme="dark"] .resume .resume-item h5 { background: var(--surface); }
+
+[data-theme="dark"] .contact .info,
+[data-theme="dark"] .portfolio #portfolio-flters { background: transparent; }
+
+[data-theme="dark"] .portfolio #portfolio-flters li { color: var(--text); }
+
+[data-theme="dark"] .resume .resume-item { border-left-color: var(--accent); }
+[data-theme="dark"] .resume .resume-item::before { background: var(--bg); border-color: var(--accent); }
+
+[data-theme="dark"] .portfolio .portfolio-wrap::before { background: rgba(24, 37, 56, 0.95); }
+[data-theme="dark"] .portfolio .portfolio-wrap:not(:hover)::before { top: 0; left: 0; right: 0; bottom: 0; opacity: 0.88; }
+[data-theme="dark"] .portfolio .portfolio-wrap .portfolio-info p,
+[data-theme="dark"] .portfolio .portfolio-wrap .portfolio-links a { color: var(--heading); }
+
+[data-theme="dark"] .testimonials .testimonial-item .testimonial-img { border-color: var(--border); }
+[data-theme="dark"] .testimonials .swiper-pagination .swiper-pagination-bullet { background-color: var(--surface); border-color: var(--accent); }
+[data-theme="dark"] .testimonials .swiper-pagination .swiper-pagination-bullet-active { background-color: var(--accent); }
+
+[data-theme="dark"] .contact .info i { background: var(--surface); color: var(--accent); }
+[data-theme="dark"] .contact .info .email:hover i,
+[data-theme="dark"] .contact .info .address:hover i { background: var(--accent); color: var(--bg); }
+
+[data-theme="dark"] .facts .count-box i,
+[data-theme="dark"] .back-to-top,
+[data-theme="dark"] #footer .social-links a,
+[data-theme="dark"] .theme-toggle-knob { background: var(--accent); }
+
+[data-theme="dark"] .facts .count-box i,
+[data-theme="dark"] .back-to-top i,
+[data-theme="dark"] #footer .social-links a { color: var(--bg); }
+
+[data-theme="dark"] .back-to-top:hover,
+[data-theme="dark"] #footer .social-links a:hover { background: var(--accent-hover); }
+
+[data-theme="dark"] #footer { background: var(--surface); color: var(--text); }
+
+[data-theme="dark"] .nav-menu a { background: var(--surface); color: var(--text); }
+[data-theme="dark"] .nav-menu a span { color: var(--text); }
+[data-theme="dark"] .nav-menu a:hover,
+[data-theme="dark"] .nav-menu .active,
+[data-theme="dark"] .nav-menu li:hover>a { background: var(--accent); color: var(--bg); }
+[data-theme="dark"] .nav-menu a:hover span,
+[data-theme="dark"] .nav-menu .active span,
+[data-theme="dark"] .nav-menu li:hover>a span { color: var(--bg); }
+
+[data-theme="dark"] .mobile-nav-active .mobile-nav-toggle { background: var(--accent); color: var(--bg); }
+
+@media (max-width: 992px) {
+  [data-theme="dark"] #header { background: var(--bg); border-right-color: var(--border); }
+}
+
+[data-theme="dark"] .theme-toggle { background: var(--surface); border-color: var(--border); color: var(--muted); }
+[data-theme="dark"] .theme-toggle:focus-visible { outline-color: var(--accent); }
+
+/* Black line icons turn white; dim the bright map */
+[data-theme="dark"] img[src$="icons/github.png"],
+[data-theme="dark"] img[src$="icons/at.png"] { filter: invert(1); }
+[data-theme="dark"] .contact iframe { filter: brightness(0.8) contrast(1.05); }

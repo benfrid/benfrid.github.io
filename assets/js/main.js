@@ -41,6 +41,32 @@
   }
 
   /**
+   * Light / dark theme switch. The initial theme is set in the <head> of index.html.
+   */
+  const themeToggle = select('.theme-toggle')
+  if (themeToggle) {
+    const root = document.documentElement
+    const setTheme = (theme) => {
+      root.setAttribute('data-theme', theme)
+      themeToggle.setAttribute('aria-checked', String(theme === 'dark'))
+    }
+    setTheme(root.getAttribute('data-theme') || 'light')
+
+    themeToggle.addEventListener('click', () => {
+      const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+      setTheme(theme)
+      try { localStorage.setItem('theme', theme) } catch (e) {}
+    })
+
+    // Follow the system setting until the visitor picks a theme
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      let saved
+      try { saved = localStorage.getItem('theme') } catch (err) {}
+      if (!saved) setTheme(e.matches ? 'dark' : 'light')
+    })
+  }
+
+  /**
    * Navbar links active state on scroll
    */
   let navbarlinks = select('#navbar .scrollto', true)
